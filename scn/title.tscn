@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8jd85iiyb7mu"]
+
+[ext_resource type="Script" uid="uid://bgdfio02k23cs" path="res://scn/title.gd" id="1_vuhp6"]
+[ext_resource type="Texture2D" uid="uid://cpcquyoic2h8y" path="res://gfx/title.png" id="1_x5rsn"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vuhp6")
+
+[node name="Fadeout" type="Timer" parent="."]
+wait_time = 0.3
+
+[node name="Fadein" type="Timer" parent="."]
+wait_time = 0.1
+
+[node name="Title" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 160.0
+pivot_offset = Vector2(120, 80)
+texture = ExtResource("1_x5rsn")
+
+[node name="Black" type="ColorRect" parent="."]
+top_level = true
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 160.0
+pivot_offset = Vector2(120, 80)
+color = Color(0, 0, 0, 1)
+
+[connection signal="timeout" from="Fadeout" to="." method="_on_fadeout_timeout"]
+[connection signal="timeout" from="Fadein" to="." method="_on_fadein_timeout"]
