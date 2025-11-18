@@ -1,12 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://b7scvrktordop"]
 
-[ext_resource type="Texture2D" uid="uid://vm7vl48m6fxj" path="res://gfx/placeholder.png" id="1_h1lad"]
 [ext_resource type="Script" uid="uid://b54qjoqwiss47" path="res://scn/game_scene.gd" id="1_t0yd8"]
+[ext_resource type="PackedScene" uid="uid://1r7u861kwdfl" path="res://scn/pyoro.tscn" id="2_t0yd8"]
 
 [node name="Node2D" type="Node2D"]
 texture_filter = 1
 script = ExtResource("1_t0yd8")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(114, 115)
-texture = ExtResource("1_h1lad")
+[node name="Pyoro" parent="." instance=ExtResource("2_t0yd8")]
