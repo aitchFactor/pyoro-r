@@ -1,5 +1,5 @@
 extends Node2D
-var game_over = true
+var game_over = false
 
 
 func _process(delta):
