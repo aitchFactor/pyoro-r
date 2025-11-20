@@ -53,6 +53,7 @@ func _snap():
 	var activeTime = 1.0/60.0
 	var outroTime = 8.0/60.0
 	
+	pointer.visible = false
 	beakRayCast.enabled = true
 	beak.scale = beakScale
 	beak.visible = true
@@ -64,5 +65,6 @@ func _snap():
 	# Finish up
 	beakTween.tween_callback(func(): 
 		beak.visible = false
+		pointer.visible = true
 		# TODO: send signal
 		)
