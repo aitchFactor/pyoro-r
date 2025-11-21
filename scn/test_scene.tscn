@@ -8,4 +8,4 @@ texture_filter = 1
 script = ExtResource("1_t0yd8")
 
 [node name="Pyoro" parent="." instance=ExtResource("2_t0yd8")]
-position = Vector2(118, 125)
+position = Vector2(0, 0)
