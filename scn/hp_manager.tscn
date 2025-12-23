@@ -1,3 +1,8 @@
-[gd_scene format=3 uid="uid://c1lj087jlnfe5"]
+[gd_scene load_steps=3 format=3 uid="uid://c1lj087jlnfe5"]
 
-[node name="HP Manager" type="Node2D"]
+[ext_resource type="Script" uid="uid://c4hr3qnide2sh" path="res://scn/hp_manager.gd" id="1_cjij0"]
+[ext_resource type="PackedScene" uid="uid://bn7u6w5ecdajq" path="res://scn/flower.tscn" id="2_ukjyv"]
+
+[node name="HP Manager" type="Node"]
+script = ExtResource("1_cjij0")
+flower = ExtResource("2_ukjyv")

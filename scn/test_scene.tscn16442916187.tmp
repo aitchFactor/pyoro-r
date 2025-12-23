@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://b7scvrktordop"]
+
+[ext_resource type="Script" uid="uid://b54qjoqwiss47" path="res://scn/game_scene.gd" id="1_t0yd8"]
+[ext_resource type="PackedScene" uid="uid://1r7u861kwdfl" path="res://scn/pyoro.tscn" id="2_t0yd8"]
+[ext_resource type="PackedScene" uid="uid://c1lj087jlnfe5" path="res://scn/hp_manager.tscn" id="3_yujjp"]
+
+[node name="Node2D" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_t0yd8")
+
+[node name="Pyoro" parent="." instance=ExtResource("2_t0yd8")]
+position = Vector2(0, 0)
+
+[node name="HP Manager" parent="." instance=ExtResource("3_yujjp")]
+
+[connection signal="all_flowers_died" from="HP Manager" to="." method="_on_hp_manager_all_flowers_died"]

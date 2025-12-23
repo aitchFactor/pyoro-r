@@ -15,7 +15,8 @@ var beak_offset: float
 func _ready():
 	beak_scale = beak.scale
 	beak_offset = beak.position.y
-	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	if Global.debug == false:
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	position = Global.planet_centre
 	origin = get_global_transform().get_origin()
 	print (beak_offset)
