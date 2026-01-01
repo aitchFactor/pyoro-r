@@ -1,0 +1,18 @@
+[gd_scene load_steps=8 format=3 uid="uid://dnqr63or78o5d"]
+
+[ext_resource type="Script" uid="uid://rr8orsbxadyl" path="res://scn/enemy/enemy_manager.gd" id="1_f387l"]
+[ext_resource type="PackedScene" uid="uid://pw0jupru6wgs" path="res://scn/enemy/enemy_blue.tscn" id="2_5tg6g"]
+[ext_resource type="PackedScene" uid="uid://ena22gdeg4sy" path="res://scn/enemy/enemy_green.tscn" id="3_5g1tw"]
+[ext_resource type="PackedScene" uid="uid://cjylfg16umcym" path="res://scn/enemy/enemy_lilac.tscn" id="4_4fst5"]
+[ext_resource type="PackedScene" uid="uid://cfd0npp2ojli" path="res://scn/enemy/enemy_orange.tscn" id="5_cml1q"]
+[ext_resource type="PackedScene" uid="uid://bi2e5ee2i6njb" path="res://scn/enemy/enemy_red.tscn" id="6_fl84m"]
+[ext_resource type="PackedScene" uid="uid://d18sj8thwi822" path="res://scn/enemy/enemy_honeypot.tscn" id="7_i6otr"]
+
+[node name="Enemy Manager" type="Node"]
+script = ExtResource("1_f387l")
+blue = ExtResource("2_5tg6g")
+green = ExtResource("3_5g1tw")
+lilac = ExtResource("4_4fst5")
+orange = ExtResource("5_cml1q")
+red = ExtResource("6_fl84m")
+honeypot = ExtResource("7_i6otr")

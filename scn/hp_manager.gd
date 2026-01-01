@@ -10,7 +10,7 @@ func _ready():
 		print (i)
 		new_flower = flower.instantiate()
 		new_flower.initialise_position(-i * 60)
-		new_flower.died.connect(_on_flower_died) 
+		new_flower.flower_died.connect(_on_flower_died) 
 		add_child(new_flower)
 		flowers.append(new_flower)
 	print (flowers)

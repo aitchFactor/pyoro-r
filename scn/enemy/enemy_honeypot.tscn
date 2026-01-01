@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://d18sj8thwi822"]
+
+[ext_resource type="PackedScene" uid="uid://dgyernriicvod" path="res://scn/enemy/enemy.tscn" id="1_gjg2j"]
+
+[node name="Enemy" instance=ExtResource("1_gjg2j")]

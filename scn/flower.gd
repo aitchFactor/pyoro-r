@@ -6,7 +6,7 @@ var flower_tween: Tween
 var speed := 0.5
 var alive := true
 var bool_touching_mouse := false
-signal died(id: Node)
+signal flower_died(id: Node)
 
 func _ready():
 	flower_petals = get_node("Petals")
@@ -45,7 +45,7 @@ func die():
 		return
 	alive = false
 	print (position, "has died")
-	emit_signal("died", self)
+	emit_signal("flower_died", self)
 	run_dead()
 
 func _input(event):
