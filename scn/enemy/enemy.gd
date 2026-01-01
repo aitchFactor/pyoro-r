@@ -5,6 +5,8 @@ var local_node: Node2D
 var global_tween: Tween
 var local_tween: Tween
 var target: Vector2
+var hitbox: Area2D
+var hurtbox: Area2D
 signal enemy_died(id: Node)
 @export var local_orbit_distance: float = 16
 @export var local_orbit_degrees: float = 0
@@ -17,10 +19,13 @@ func _process(_delta):
 
 	if local_node.global_position.y >= kill_zone:
 		die()
+		# TODO: don't add to score/spawn particles
 
 func _ready():
 	global_node = get_node(".")
 	local_node = get_node("Local Offset")
+	hitbox = get_node("Local Offset/Hitbox")
+	hurtbox = get_node("Local Offset/Hurtbox")
 
 func initialise(input_target: Vector2):
 	# extrapolate target to horizon line
@@ -55,3 +60,9 @@ func _set_local_orbit(rotation_degrees: float):
 func die():
 	queue_free()
 	# TODO: emit particles/extra enemies 
+
+
+func _on_hurtbox_area_entered(area):
+	if area == hitbox:
+		return
+	die()

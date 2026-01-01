@@ -26,15 +26,20 @@ script = ExtResource("1_h7ot2")
 [node name="Local Offset" type="Node2D" parent="."]
 
 [node name="Hitbox" type="Area2D" parent="Local Offset"]
+collision_layer = 4
+collision_mask = 2
 
 [node name="Hitbox" type="CollisionShape2D" parent="Local Offset/Hitbox"]
 shape = SubResource("RectangleShape2D_rd7jk")
 debug_color = Color(0.989154, 0, 0.293781, 0.42)
 
 [node name="Hurtbox" type="Area2D" parent="Local Offset"]
+collision_layer = 8
 
 [node name="Hurtbox" type="CollisionShape2D" parent="Local Offset/Hurtbox"]
 shape = SubResource("RectangleShape2D_h7ot2")
 
 [node name="Enemy Sprite" type="AnimatedSprite2D" parent="Local Offset"]
 sprite_frames = SubResource("SpriteFrames_h7ot2")
+
+[connection signal="area_entered" from="Local Offset/Hurtbox" to="." method="_on_hurtbox_area_entered"]

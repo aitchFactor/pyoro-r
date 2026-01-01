@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://2a1h4sac1bb8"]
-
-[node name="Killbox" type="Node2D"]
-
-[node name="Area2D" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]

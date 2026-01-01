@@ -5,7 +5,7 @@ extends Node2D
 @export var pointer_distance = 40
 
 @onready var beak 		:= $Beak
-@onready var beak_raycast := $Beak/RayCast
+@onready var beak_raycast: Area2D = $Beak/Hitbox
 @onready var beak_timer := $Beak/VisibleTimer
 var beak_tween: Tween
 var beak_scale: Vector2
@@ -59,12 +59,12 @@ func _snap():
 	var outro_time = 8.0/60.0
 	
 	pointer.visible = false
-	beak_raycast.enabled = true
+	beak_raycast.visible = true
 	beak.scale = beak_scale
 	beak.visible = true
 	
 	# Disable hitbox
-	beak_tween.tween_callback(func(): beak_raycast.enabled = false).set_delay(active_time)
+	beak_tween.tween_callback(func(): beak_raycast.visible = false).set_delay(active_time)
 	# Shrink beak
 	beak_tween.tween_property(beak, "scale:x", beak_scale.x/8.0, outro_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	# Finish up
