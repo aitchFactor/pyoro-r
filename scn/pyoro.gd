@@ -17,7 +17,7 @@ func _ready():
 	beak_offset = beak.position.y
 	if Global.debug == false:
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	position = Global.planet_centre
+	position = Global.planet_centre - Vector2(0, Global.planet_radius)
 	origin = get_global_transform().get_origin()
 	print (beak_offset)
 
