@@ -29,10 +29,10 @@ func _ready():
 
 func initialise(input_target: Vector2):
 	# extrapolate target to horizon line
-	target = (input_target - position).normalized() * 500.0
 	_ready()
+	target = (input_target - position).normalized() * 500.0 + position
 	move_local()
-	move_global(target)
+	move_global(target, 16)
 	 
 
 func move_global(target:Vector2, speed:float = 8):
@@ -65,4 +65,5 @@ func die():
 func _on_hurtbox_area_entered(area):
 	if area == hitbox:
 		return
+	
 	die()
