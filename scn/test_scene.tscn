@@ -19,6 +19,7 @@ texture = ExtResource("5_gnxxh")
 [node name="Enemy Manager" parent="." instance=ExtResource("4_v80j8")]
 
 [node name="Pyoro" parent="." instance=ExtResource("2_t0yd8")]
+z_index = 1
 position = Vector2(0, 0)
 
 [connection signal="all_flowers_died" from="HP Manager" to="." method="_on_hp_manager_all_flowers_died"]

@@ -3,12 +3,6 @@
 [ext_resource type="Script" uid="uid://b7nproerfdyf8" path="res://scn/enemy/enemy.gd" id="1_h7ot2"]
 [ext_resource type="Texture2D" uid="uid://rasclfgj6er1" path="res://gfx/enemy-00.png" id="1_wkv20"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rd7jk"]
-size = Vector2(8, 8)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_h7ot2"]
-size = Vector2(16, 16)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_h7ot2"]
 animations = [{
 "frames": [{
@@ -20,18 +14,19 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h7ot2"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rd7jk"]
+size = Vector2(2, 2)
+
 [node name="Enemy" type="Node2D"]
 script = ExtResource("1_h7ot2")
 
 [node name="Local Offset" type="Node2D" parent="."]
 
-[node name="Hitbox" type="Area2D" parent="Local Offset"]
-collision_layer = 4
-collision_mask = 2
-
-[node name="Hitbox" type="CollisionShape2D" parent="Local Offset/Hitbox"]
-shape = SubResource("RectangleShape2D_rd7jk")
-debug_color = Color(0.989154, 0, 0.293781, 0.42)
+[node name="Enemy Sprite" type="AnimatedSprite2D" parent="Local Offset"]
+sprite_frames = SubResource("SpriteFrames_h7ot2")
 
 [node name="Hurtbox" type="Area2D" parent="Local Offset"]
 collision_layer = 8
@@ -39,7 +34,13 @@ collision_layer = 8
 [node name="Hurtbox" type="CollisionShape2D" parent="Local Offset/Hurtbox"]
 shape = SubResource("RectangleShape2D_h7ot2")
 
-[node name="Enemy Sprite" type="AnimatedSprite2D" parent="Local Offset"]
-sprite_frames = SubResource("SpriteFrames_h7ot2")
+[node name="Hitbox" type="Area2D" parent="Local Offset"]
+collision_layer = 4
+collision_mask = 2
+
+[node name="Hitbox" type="CollisionShape2D" parent="Local Offset/Hitbox"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_rd7jk")
+debug_color = Color(0.989154, 0, 0.293781, 0.42)
 
 [connection signal="area_entered" from="Local Offset/Hurtbox" to="." method="_on_hurtbox_area_entered"]

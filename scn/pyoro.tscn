@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://1r7u861kwdfl"]
+[gd_scene load_steps=6 format=3 uid="uid://1r7u861kwdfl"]
 
 [ext_resource type="Texture2D" uid="uid://bnuptqtf4icbc" path="res://gfx/pointer.png" id="1_blplm"]
 [ext_resource type="Script" uid="uid://pp73iv63mpku" path="res://scn/pyoro.gd" id="1_i4pal"]
 [ext_resource type="Texture2D" uid="uid://dj3ycge151lxe" path="res://gfx/beakv3.png" id="3_3f627"]
+[ext_resource type="Texture2D" uid="uid://bsp72ibkr65wt" path="res://gfx/pyoro.png" id="4_osfwp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_osfwp"]
 radius = 1.0
@@ -13,6 +14,11 @@ texture_filter = 1
 position = Vector2(120, 128)
 script = ExtResource("1_i4pal")
 
+[node name="Pyoro" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+texture = ExtResource("4_osfwp")
+hframes = 7
+
 [node name="Pointer" type="Sprite2D" parent="."]
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_blplm")
@@ -21,7 +27,7 @@ texture = ExtResource("1_blplm")
 
 [node name="Beak" type="Sprite2D" parent="Beak Parent"]
 texture_filter = 1
-position = Vector2(56, 0)
+position = Vector2(61, 0)
 scale = Vector2(1, 0.008)
 texture = ExtResource("3_3f627")
 
@@ -30,6 +36,6 @@ texture = ExtResource("3_3f627")
 [node name="Hitbox" type="Area2D" parent="Beak Parent"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Beak Parent/Hitbox"]
-position = Vector2(58, 0)
+position = Vector2(63, 0)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_osfwp")

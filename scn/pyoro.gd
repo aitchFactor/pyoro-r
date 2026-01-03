@@ -7,6 +7,7 @@ extends Node2D
 @onready var beak 		:= $"Beak Parent"
 @onready var beak_raycast: Area2D = $"Beak Parent/Hitbox"
 @onready var beak_timer := $"Beak Parent/Beak/VisibleTimer"
+@onready var pyoro := $"Pyoro"
 var beak_tween: Tween
 var beak_scale: Vector2
 var beak_offset: float
@@ -45,6 +46,19 @@ func _set_pointer(input_vector: Vector2):
 	# beak moves with mouse even when not visible
 	# TODO: when beak is positioned properly, make sure the pointer still aligns with it
 	beak.rotation = angle
+	
+	
+	# set frame by angle
+	# 0 = 90 degrees
+	# 6 = 0 degrees
+	var angle_deg = rad_to_deg(angle)
+	pyoro.flip_h = false
+	if fmod(angle_deg + 180, 360.0) > 90 and fmod(angle_deg + 180, 360) < 270:
+		pyoro.frame = round((angle_deg + 90) / 90 * 6)
+	else:
+		pyoro.frame = round((-angle_deg - 90) / 90 * 6)
+		if pyoro.frame != 0:
+			pyoro.flip_h = true
 
 func _debug_set_pointer(inputPosition: Vector2):
 	pointer.position = inputPosition
