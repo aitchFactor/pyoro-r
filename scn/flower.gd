@@ -48,7 +48,7 @@ func die():
 	emit_signal("flower_died", self)
 	run_dead()
 
-func _input(event):
+func _unhandled_input(event):
 	if event.is_action_pressed("Debug_KillAtPointer") and Global.debug:
 		if bool_touching_mouse:
 			die()

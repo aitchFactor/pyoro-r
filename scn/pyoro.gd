@@ -24,7 +24,7 @@ func _ready():
 
 
 
-func _input(event):
+func _unhandled_input(event):
 	if event is InputEventMouseMotion:
 		var mouse_pos = get_global_mouse_position()
 		var origin_to_mouse = mouse_pos - origin
