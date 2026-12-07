@@ -43,7 +43,7 @@ func _process(delta):
 
 
 func _on_fadeout_timeout():
-	Global.load_scene("res://scn/test_scene.tscn")
+	Global.load_scene("res://scn/game_scene.tscn")
 
 
 

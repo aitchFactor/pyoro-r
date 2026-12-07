@@ -1,6 +1,7 @@
 extends Node2D
 var game_over = 0
 
+@onready var pyoro := $"Pyoro"
 
 func _process(delta):
 	if game_over == 1:
@@ -19,9 +20,11 @@ func _on_game_end():
 
 
 func execute_game_over():
+	print ("game scene: game over!")
 	if game_over:
 		return
 	game_over = 1
-
+	pyoro.die()
+	
 func _on_hp_manager_all_flowers_died():
 	execute_game_over()	

@@ -8,6 +8,7 @@ var target: Vector2
 var hitbox: Area2D
 var hurtbox: Area2D
 signal enemy_died(id: Node)
+signal killed_flower(id: Node)
 @export var local_orbit_distance: float = 16
 @export var local_orbit_degrees: float = 0
 @onready var kill_zone = 192
@@ -61,7 +62,7 @@ func die():
 	queue_free()
 	# TODO: emit particles/extra enemies 
 
-
+# TODO: I forgot how this works, but it seems anything that triggers this kills this enemy.
 func _on_hurtbox_area_entered(area):
 	if area == hitbox:
 		return

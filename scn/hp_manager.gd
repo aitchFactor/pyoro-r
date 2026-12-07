@@ -24,3 +24,4 @@ func _on_flower_died(id):
 	
 	if len(flowers) == 0:
 		emit_signal("all_flowers_died")
+	

@@ -8,6 +8,10 @@ extends Node2D
 @onready var beak_raycast: Area2D = $"Beak Parent/Hitbox"
 @onready var beak_timer := $"Beak Parent/Beak/VisibleTimer"
 @onready var pyoro := $"Pyoro"
+
+# whether the player is currently allowed to control Pyoro.
+@onready var is_controlled := true
+
 var beak_tween: Tween
 var beak_scale: Vector2
 var beak_offset: float
@@ -22,9 +26,10 @@ func _ready():
 	origin = get_global_transform().get_origin()
 	print (beak_offset)
 
-
-
 func _unhandled_input(event):
+	if not is_controlled:
+		return
+		
 	if event is InputEventMouseMotion:
 		var mouse_pos = get_global_mouse_position()
 		var origin_to_mouse = mouse_pos - origin
@@ -87,3 +92,7 @@ func _snap():
 		pointer.visible = true
 		# TODO: send signal
 		)
+		
+func die():
+	is_controlled = false	
+	print ("pyoro: im ded")
