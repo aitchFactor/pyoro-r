@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://p6rqdb8oyc13"]
+
+[ext_resource type="Script" uid="uid://b54qjoqwiss47" path="res://scn/game_scene.gd" id="1_h2hsr"]
+[ext_resource type="Texture2D" uid="uid://cx03rj24wsaqp" path="res://gfx/planet.png" id="2_ilqp2"]
+[ext_resource type="PackedScene" uid="uid://c1lj087jlnfe5" path="res://scn/hp_manager.tscn" id="3_6ylbx"]
+[ext_resource type="PackedScene" uid="uid://dnqr63or78o5d" path="res://scn/enemy/enemy_manager.tscn" id="4_6wvk7"]
+[ext_resource type="PackedScene" uid="uid://1r7u861kwdfl" path="res://scn/pyoro.tscn" id="5_4d153"]
+
+[node name="Node2D" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_h2hsr")
+
+[node name="Planet" type="Sprite2D" parent="."]
+position = Vector2(120, 168)
+texture = ExtResource("2_ilqp2")
+
+[node name="HP Manager" parent="." instance=ExtResource("3_6ylbx")]
+
+[node name="Enemy Manager" parent="." instance=ExtResource("4_6wvk7")]
+
+[node name="Pyoro" parent="." instance=ExtResource("5_4d153")]
+z_index = 1
+position = Vector2(0, 0)
+
+[connection signal="all_flowers_died" from="HP Manager" to="." method="_on_hp_manager_all_flowers_died"]
