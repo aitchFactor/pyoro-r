@@ -66,5 +66,15 @@ func die():
 func _on_hurtbox_area_entered(area):
 	if area == hitbox:
 		return
-	
 	die()
+	
+func _on_hitbox_area_entered(area):
+	if area == hurtbox:
+		return
+		
+	var owner = area.owner
+	print ("owner ", owner)
+	# https://www.gdquest.com/library/hitbox_hurtbox_godot4/
+	if area != null and owner.has_method("die"):
+		print ("kill", owner)
+		owner.die()

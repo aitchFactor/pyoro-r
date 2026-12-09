@@ -56,6 +56,7 @@ func _set_pointer(input_vector: Vector2):
 	# set frame by angle
 	# 0 = 90 degrees
 	# 6 = 0 degrees
+	# TODO: clamp the frame value.
 	var angle_deg = rad_to_deg(angle)
 	pyoro.flip_h = false
 	if fmod(angle_deg + 180, 360.0) > 90 and fmod(angle_deg + 180, 360) < 270:

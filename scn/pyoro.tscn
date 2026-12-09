@@ -34,6 +34,7 @@ texture = ExtResource("3_3f627")
 [node name="VisibleTimer" type="Timer" parent="Beak Parent/Beak"]
 
 [node name="Hitbox" type="Area2D" parent="Beak Parent"]
+collision_mask = 40
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Beak Parent/Hitbox"]
 position = Vector2(63, 0)
